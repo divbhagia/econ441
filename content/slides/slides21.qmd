@@ -1,0 +1,235 @@
+---
+title: "The Envelope Theorem"
+subtitle: "ECON 441: Introduction to Mathematical Economics<br>Lecture 21"
+author: "Div Bhagia"
+format:
+  revealjs:
+    theme: [default, ../../assets/slides.scss]
+    embed-resources: true
+---
+
+## Profit Maximization
+
+A firm with production function $f(L) = 12\sqrt{L}$ hires labor $L$ at wage $w$ to maximize profit:
+$$\max_{L} \quad \pi(L) = 12\sqrt{L} - wL$$
+
+(The price of output is 1, so $w$ is the real wage.)
+
+-   *Choice variable:* $L$
+
+-   *Parameter:* $w$, set outside the firm's problem
+
+## Profit Maximization
+
+:::: {.columns}
+::: {.column width="42%"}
+First-order condition:
+$$\frac{6}{\sqrt{L}} - w = 0$$
+
+Solving for $L$:
+$$L^* = \frac{36}{w^2}$$
+
+The optimal choice is a function of the parameter, so we write $L^*(w)$.
+:::
+::: {.column width="58%"}
+![](../../assets/fig/labor-demand.svg){.nostretch fig-alt="Optimal labor L star on the vertical axis against the wage w on the horizontal axis. A downward-sloping curve labeled L star of w equals 36 over w squared falls steeply at low wages and flattens out at high wages. Three points on it are marked with dots and dashed guide lines to both axes: L star is 4 at w equals 3, 2.25 at w equals 4, and 1 at w equals 6" width=620}
+:::
+::::
+
+## Profit Maximization
+
+:::: {.columns}
+::: {.column width="40%"}
+How does profit change when wages change?
+$$\pi(L) = 12\sqrt{L} - wL$$
+
+Optimal profit depends on $w$
+
+-   *directly:* every unit of labor costs more
+
+-   *indirectly:* the firm chooses a different $L$
+:::
+::: {.column width="60%"}
+![](../../assets/fig/profit-wage.svg){.nostretch fig-alt="Profit on the vertical axis against labor L on the horizontal axis. Two hill-shaped profit curves: one for w equals 3, peaking at L equals 4 with profit 12, and a lower one for w equals 4, peaking at L equals 2.25 with profit 9. An arrow labeled direct effect, same L, higher wage, drops straight down from the first peak to the point on the lower curve at L equals 4, where profit is 8. A second, shorter arrow labeled indirect effect, L adjusts, runs from that point up and to the left to the lower curve's peak at L equals 2.25, where profit is 9" width=640}
+:::
+::::
+
+## Maximum Value Function
+
+Maximum value function: the objective function after plugging in the optimal values of the choice *variables*
+
+The maximum value function is a function of the *parameters*
+
+For the profit maximization problem, the value function is
+$$V(w) = \pi(L^*(w), w) = 12\sqrt{L^*(w)} - w L^*(w)$$
+
+Plugging in $L^*(w) = \dfrac{36}{w^2}$, we get
+$$V(w) = 12 \cdot \frac{6}{w} - w \cdot \frac{36}{w^2} = \frac{72}{w} - \frac{36}{w} = \frac{36}{w}$$
+
+## Profit Maximization
+
+Value function:
+$$V(w) = \pi^* = \pi(L^*(w), w)$$
+
+To see how optimal profit $V(w)$ changes with wages:
+$$V'(w) = \underbrace{\pi^*_L \cdot \frac{dL^*}{dw}}_{\text{indirect effect}} + \underbrace{\pi^*_w}_{\text{direct effect}}$$
+
+::: {.fragment}
+But by the first-order condition, $\pi^*_L = 0$, so
+$$V'(w) = \pi^*_w$$
+:::
+
+## Profit Maximization
+
+How does profit change when wages change?
+$$\pi(L) = 12\sqrt{L} - wL$$
+
+The envelope theorem says: differentiate with respect to $w$, holding $L$ fixed, and evaluate at $L^*$:
+$$V'(w) = \pi^*_w = -L^*(w) = -\frac{36}{w^2}$$
+
+Check by differentiating the value function directly:
+$$V(w) = \frac{36}{w} \quad \rightarrow \quad V'(w) = -\frac{36}{w^2}$$
+
+## Envelope Theorem
+
+:::: {.columns}
+::: {.column width="46%"}
+-   Each curve is profit at one wage. At its peak, $\pi_L = 0$
+
+-   The dashed curve through the peaks is maximum profit, $V(w) = \pi^*(w)$
+
+-   Since $\pi_L = 0$ at every peak, $V'(w) = \pi^*_w$
+:::
+::: {.column width="54%"}
+![](../../assets/fig/envelope.svg){.nostretch fig-alt="Profit pi of L and w, equal to 12 times the square root of L minus w L, on the vertical axis against labor L from 0 to 16 on the horizontal axis. Three hill-shaped profit curves, labeled w equals 3, 4, and 5: the higher the wage, the lower and further left the peak. Each peak is marked with a dot, at (1.44, 7.2) for w equals 5, (2.25, 9) for w equals 4, and (4, 12) for w equals 3. A short dotted horizontal tangent line sits on top of each peak, showing that the curve is flat there. A dashed curve labeled pi star of w runs up through the three peaks" width=570}
+:::
+::::
+
+## Envelope Theorem: Intuition
+
+At an optimum, the marginal gain and marginal cost of adjusting the choice cancel out, so re-optimizing has no first-order effect on the objective.
+
+In the example:
+
+-   At $L^*$, the last unit of labor just pays for itself
+
+-   So cutting it after a small wage rise barely changes profit
+
+-   The loss is the higher wage on the $L^*$ units kept: $V'(w) = -L^*$
+
+## Envelope Theorem
+
+More generally, consider the following maximization problem with two choice variables, $x$ and $y$, and one parameter, $\alpha$:
+
+Maximize
+$$U = f(x, y, \alpha)$$
+
+The first-order necessary conditions are
+$$f_x(x, y, \alpha) = f_y(x, y, \alpha) = 0$$
+
+If the second-order conditions are met, these two equations implicitly define the solutions
+$$x = x^*(\alpha), \qquad y = y^*(\alpha)$$
+
+## Envelope Theorem
+
+If we substitute these solutions into the objective function, we obtain a new function:
+$$V(\alpha) = f(x^*(\alpha), y^*(\alpha), \alpha)$$
+
+If we differentiate $V$ with respect to $\alpha$:
+$$\frac{dV}{d\alpha} = f_x \frac{\partial x^*}{\partial \alpha} + f_y \frac{\partial y^*}{\partial \alpha} + f_\alpha$$
+
+From the first-order conditions we know $f_x = f_y = 0$, therefore
+$$\frac{dV}{d\alpha} = f_\alpha$$
+
+## Envelope Theorem with Constraints
+
+We have a similar envelope theorem for constrained optimization problems such as
+
+Maximize $U = f(x, y; \alpha)$ subject to $G(x, y; \alpha) = 0$
+
+Lagrange function:
+$$L = f(x, y; \alpha) + \lambda G(x, y; \alpha)$$
+
+## Envelope Theorem with Constraints
+
+Lagrange function:
+$$L = f(x, y; \alpha) + \lambda G(x, y; \alpha)$$
+
+First-order conditions:
+$$\begin{aligned}
+L_x &= f_x + \lambda G_x = 0 \\
+L_y &= f_y + \lambda G_y = 0 \\
+L_\lambda &= G(x, y; \alpha) = 0
+\end{aligned}$$
+
+Solving this system of equations gives us
+$$x = x^*(\alpha), \qquad y = y^*(\alpha), \qquad \lambda = \lambda^*(\alpha)$$
+
+## Envelope Theorem with Constraints
+
+Substituting the solutions into the objective function, we get
+$$U^* = f(x^*(\alpha), y^*(\alpha), \alpha) = V(\alpha)$$
+
+By the envelope theorem:
+$$\frac{dV(\alpha)}{d\alpha} = \frac{\partial L^*}{\partial \alpha}$$
+
+## Interpretation of the Lagrange Multiplier
+
+An application of the envelope theorem for constrained optimization gives us the interpretation of the Lagrange multiplier.
+
+Consider the following problem:
+
+Maximize $U = f(x, y)$ subject to $g(x, y) = c$
+
+We can think of the constraint as
+$$G(x, y, c) = c - g(x, y)$$
+
+So $c$ is just a parameter.
+
+## Interpretation of the Lagrange Multiplier
+
+Lagrange function:
+$$L = f(x, y) + \lambda[c - g(x, y)]$$
+
+Substituting the solutions into the objective function, we get
+$$U^* = V(c) = f(x^*(c), y^*(c))$$
+
+By the envelope theorem,
+$$\frac{dV(c)}{dc} = \frac{\partial L^*}{\partial c} = \lambda^*$$
+
+## The Quiz Question
+
+$$\max_{\{x_1, x_2\}} \quad U(x_1, x_2) = x_1^2 x_2 \quad \text{s.t.} \quad x_1 + p x_2 = m$$
+
+Solution:
+$$x_1^* = \frac{2m}{3}, \qquad x_2^* = \frac{m}{3p}, \qquad \lambda^* = \frac{4m^2}{9p}$$
+
+-   Find the value function $V(p, m)$
+
+-   How does $V$ change with income $m$? Compare with $\lambda^*$
+
+-   How does $V$ change with the price $p$? Use the envelope theorem
+
+<!-- Commented out for now:
+
+## Should You Get Married?
+
+-   Two agents $a$ and $b$ with incomes $y_a$ and $y_b$, respectively
+
+-   Let $q_a$ and $q_b$ denote consumption of agents $a$ and $b$, respectively
+
+-   $Q$ denotes consumption of a public good
+
+-   If single, agent $s$ maximizes
+    $$U_s(Q, q_s) \quad \text{subject to} \quad Q + q_s = y_s$$
+
+-   Budget constraint when married:
+    $$Q + q_a + q_b = y_a + y_b$$
+
+-->
+
+## Homework Questions
+
+-   Practice Problems 20: 3(c), 4(c), 5(b). Answer them using the envelope theorem.
+
+Textbook reference: 13.5

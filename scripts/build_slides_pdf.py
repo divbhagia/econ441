@@ -121,7 +121,10 @@ def build(n):
         qtitle = re.search(r'^title:\s*"?(.*?)"?\s*$', qmd.read_text(), re.M).group(1)
         body = body.replace("\\frame{\\titlepage}",
                             "\\begin{frame}[vertical-alignment = center]{%s}\\maketitle[framestyle = wallpaper]\\end{frame}" % qtitle)
-        body = re.sub(r"\\begin\{columns\}\[[^\]]*\]", r"\\begin{columns}", body)
+        # pandoc writes beamer's [T]; ltx-talk spells top alignment `t` (its
+        # default centres each column vertically, which leaves a gap above
+        # the shorter one -- the web decks align columns at the top).
+        body = re.sub(r"\\begin\{columns\}\[[^\]]*\]", r"\\begin{columns}[t]", body)
         # Top-aligned frames start flush under the header; give the body the
         # same breathing room the web decks have below the title.
         body = re.sub(r"(\\begin\{frame\}\{[^}]*\})(?!\\maketitle)", r"\1\\vspace*{0.9em}", body)

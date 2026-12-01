@@ -53,7 +53,7 @@ LECTURES = {
  dt.date(YEAR,11,9):  (18,"Constrained optimization; the Lagrange method","12.1, 12.2",[]),
  dt.date(YEAR,11,16): (19,"Constrained optimization: worksheet examples","12.2",[("worksheet19.pdf","Constrained Optimization")]),
  dt.date(YEAR,11,18): (20,"Interpretation of the Lagrange multiplier; multiple variables and constraints","12.2",[]),
- dt.date(YEAR,11,30): (None,"Envelope theorem","11.5",[]),
+ dt.date(YEAR,11,30): (21,"Envelope theorem","13.5",[]),
  dt.date(YEAR,12,2):  (None,"Quasiconcavity; convex sets; homogeneous functions","12.4, 12.6",[]),
  dt.date(YEAR,12,7):  (None,"To be announced","",[]),
 }
@@ -67,9 +67,9 @@ SPECIAL = {
 }
 # Lectures whose materials have been vetted and published.
 # Add numbers here as each module is checked, then rerun ./build.sh all
-PUBLISHED = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20}
+PUBLISHED = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21}
 # Lectures whose practice problems live in the previous set (or do not exist).
-NO_PRACTICE = {5, 19}
+NO_PRACTICE = {5, 19, 21}
 # Lectures taught from a worksheet, with no slide deck.
 NO_SLIDES = {19}
 

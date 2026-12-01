@@ -47,6 +47,7 @@ project:
     - "content/slides/slides17.qmd"
     - "content/slides/slides18.qmd"
     - "content/slides/slides20.qmd"
+    - "content/slides/slides21.qmd"
     - "content/slides/midterm1-review.qmd"
     - "content/slides/midterm2-review.qmd"
     - "!grades/"
@@ -118,4 +119,9 @@ format:
       method: mathjax
       url: "https://dbhagia.com/econ441/assets/mathjax/tex-chtml-full.js"
     css: assets/styles.css
+    # A neutral theme-color so Safari and Android Chrome do not tint the
+    # browser's tab and address bars with the maroon navbar (Safari 26 ignores
+    # it; the navbar rule in assets/custom.scss covers that case).
+    include-in-header:
+      - text: '<meta name="theme-color" content="#ffffff">'
     include-after-body: assets/site-a11y.html
