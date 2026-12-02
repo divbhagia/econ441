@@ -1,0 +1,34 @@
+% !TEX program = lualatex
+\DocumentMetadata{pdfstandard=UA-2,pdfversion=2.0,lang=en-US,tagging=on}
+\documentclass{./../../latex/handout}
+\begin{document}
+\thispagestyle{plain}
+\newcommand{\mytitle}{Worksheet: The Envelope Theorem}
+\myheader{\mytitle}
+
+You have $m$ dollars in period 1 and no income in period 2. You consume $c_1$ in period 1 and save the rest. Savings earn interest $r > 0$, so in period 2 you consume
+\[ c_2 = (1+r)(m - c_1) \]
+Rearranging gives your budget constraint. You choose $c_1$ and $c_2$ to solve
+\[ \max_{\{c_1, c_2\}} \quad \ln c_1 + \ln c_2 \quad \text{s.t.} \quad c_1 + \frac{1}{1+r}\, c_2 = m \]
+
+\begin{itemize}
+  \item[(a)] Write down the Lagrange function and the first-order conditions.
+  \vspace{5cm}
+  \item[(b)] Find $c_1^*$, $c_2^*$, and $\lambda^*$.
+\end{itemize}
+
+\newpage
+
+Let $V(m, r)$ be the maximum value function: the highest utility you can reach given $m$ and $r$.
+
+\begin{itemize}
+  \item[(c)] Use the envelope theorem to find $\dfrac{\partial V}{\partial m}$. How does it compare with $\lambda^*$?
+  \vspace{3.2cm}
+  \item[(d)] Use the envelope theorem to find $\dfrac{\partial V}{\partial r}$.
+  \vspace{4cm}
+  \item[(e)] Now check your answers. Plug $c_1^*$ and $c_2^*$ into the objective function to find $V(m, r)$, then differentiate it with respect to $m$ and $r$.
+  \vspace{5cm}
+  \item[(f)] Does a higher interest rate make you better off or worse off? Why?
+\end{itemize}
+
+\end{document}

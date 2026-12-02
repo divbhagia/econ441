@@ -1,0 +1,221 @@
+---
+title: "The Envelope Theorem, Continued"
+subtitle: "ECON 441: Introduction to Mathematical Economics<br>Lecture 22"
+author: "Div Bhagia"
+format:
+  revealjs:
+    theme: [default, ../../assets/slides.scss]
+    embed-resources: true
+---
+
+## Example: Profit Maximization
+
+Profit for a firm, where $q$ is the choice variable and the price $p$ is a parameter:
+$$\max_q \quad f(q; p) = pq - \frac{q^2}{8}$$
+
+First-order condition: $p - q/4 = 0 \;\Rightarrow\; q^*(p) = 4p$
+
+*Maximum value function:*
+$$V(p) = f(q^*(p); p) = p \cdot q^*(p) - \frac{q^*(p)^2}{8} = 4p^2 - 2p^2 = 2p^2$$
+
+How does optimal profit change with $p$? Differentiate directly: $V'(p) = 4p$.
+
+## Example: Profit Maximization
+
+For harder problems, writing out $V$ can be messy. The *envelope theorem* gives a shortcut. Differentiate $V(p) = f(q^*(p); p)$ by the chain rule:
+$$V'(p) = \underbrace{f_q \cdot \frac{dq^*}{dp}}_{\text{indirect effect}} + \underbrace{f_p}_{\text{direct effect}}$$
+
+::: {.fragment}
+By the first-order condition, $f_q = 0$ at $q^*$, so only the direct effect is left: $V'(p) = f_p(q^*(p); p)$.
+
+Since $f(q; p) = pq - q^2/8$, we have $f_p = q$. Plugging in $q^*(p)$:
+$$V'(p) = q^*(p) = 4p$$
+
+This is exactly the same as before.
+:::
+
+## The Envelope Theorem in a Picture
+
+![](../../assets/fig/envelope-price.svg){.nostretch fig-align="center" fig-alt="Left: profit f of q and p, equal to p q minus q squared over 8, against output q from 0 to 64, for prices p equals 2, 5 and 8. Each is a hill whose peak is marked with a dot, a short dotted horizontal tangent line, and dashed guide lines to both axes: at q equals 8 with profit 8, q equals 20 with profit 50, and q equals 32 with profit 128. Right, on the same vertical scale: the maximum value function V of p, an upward-curving line against the price p from 0 to 9, with dots and guide lines to both axes at p equals 2, 5 and 8, at heights 8, 50 and 128, the same heights as the peaks on the left. A dashed straight line across the panel is tangent to V of p at p equals 5, and an arrow points to it with the label slope equals V prime of 5" width=1100}
+
+## The Envelope Theorem in a Picture
+
+![](../../assets/fig/envelope-price-lines.svg){.nostretch fig-align="center" fig-alt="Left: profit f of q and p, equal to p q minus q squared over 8, against output q from 0 to 64, for prices p equals 2, 5 and 8. Each is a hill whose peak is marked with a dot, a short dotted horizontal tangent line, and dashed guide lines to both axes: at q equals 8 with profit 8, q equals 20 with profit 50, and q equals 32 with profit 128. Right, on the same vertical scale: the maximum value function V of p, an upward-curving line against the price p from 0 to 9, with dots and guide lines to both axes at p equals 2, 5 and 8, at heights 8, 50 and 128, the same heights as the peaks on the left. Three dashed straight lines across the panel, labeled q equals 8, 20 and 32, show profit with output held fixed as the price varies. Each line touches the V of p curve at one dot, at the price where that output is optimal, and lies below the curve everywhere else" width=1100}
+
+## The Envelope Theorem in a Picture
+
+Each dashed line holds $q$ fixed at the optimum for one price and lets $p$ vary:
+$$f(q; p) = pq - \frac{q^2}{8}, \quad \text{a line in } p \text{ with slope } f_p = q$$
+
+-   At the price where that $q$ is optimal, the line touches $V(p)$
+
+-   At any other price, the line is below $V(p)$: re-choosing $q$ does better
+
+-   So the line is tangent to $V(p)$ there, and $V'(p) = f_p = q^*(p)$
+
+$V(p)$ is the upper *envelope* of these lines.
+
+Again, the reason is what we saw in the proof: at the optimum $f_q = 0$, so small changes in $q$ have almost no effect on profit.
+
+## Envelope Theorem Applied to Our Example
+
+When $p$ rises a little, the firm re-optimizes and raises $q$. Profit changes for two reasons:
+
+-   *Direct:* a higher price on every unit it was already selling
+
+-   *Indirect:* it now sells more units
+
+The envelope theorem says we can safely ignore the indirect effect:
+
+-   The firm was already producing up to $p = MC$, so the last unit added almost nothing to profit
+
+-   At the slightly higher price, the few extra units add almost nothing too
+
+What is left is the direct effect, the higher price on $q^*$ units: $V'(p) = q^*(p)$.
+
+## Envelope Theorem Applied to Our Example
+
+Recall $f(q; p) = pq - q^2/8$. The cost is $q^2/8$, so marginal cost is $MC = q/4$.
+
+:::: {.columns}
+::: {.column width="42%"}
+```{=latex}
+\setlength{\parskip}{0.55em}
+```
+
+Say $p = 4$. Set $p = MC$:
+$$4 = \frac{q}{4} \quad \Rightarrow \quad q^* = 16$$
+
+Each unit adds $p - MC$ to profit. Optimal profit is the shaded area:
+$$V(4) = 4(16) - \frac{16^2}{8} = 32$$
+:::
+::: {.column width="58%"}
+![](../../assets/fig/price-mc-4.svg){.nostretch fig-alt="Price against output q. Marginal cost is a black line rising from the origin, equal to q over 4. A horizontal red line at p equals 4 meets it at q equals 16, marked with a dot. The triangle between the price line and marginal cost, up to q equals 16, is shaded. A double-headed vertical arrow inside it, labeled p minus MC, marks the gap on one unit, which shrinks to zero at q equals 16" width=620}
+:::
+::::
+
+## Envelope Theorem Applied to Our Example
+
+:::: {.columns}
+::: {.column width="42%"}
+```{=latex}
+\setlength{\parskip}{0.55em}
+```
+
+Now say $p$ rises from 4 to 6, so $q^* = 24$
+
+::: {style="margin-top: 0.8em"}
+*Direct:* a higher price on the 16 units
+$$2 \times 16 = 32$$
+:::
+
+*Indirect:* 8 more units
+$$\frac{8 \times 2}{2} = 8$$
+:::
+::: {.column width="58%"}
+![](../../assets/fig/price-mc-6.svg){.nostretch fig-alt="Price against output q. Marginal cost is a black line rising from the origin, equal to q over 4. Red horizontal lines at p equals 4 and p equals 6 meet it at q equals 16 and q equals 24. The rectangle between the two prices up to q equals 16 is shaded and labeled direct. The triangle between the price of 6 and marginal cost from q equals 16 to 24 is shaded and labeled indirect; it is a quarter as large as the rectangle" width=620}
+:::
+::::
+
+## Envelope Theorem Applied to Our Example
+
+:::: {.columns}
+::: {.column width="42%"}
+```{=latex}
+\setlength{\parskip}{0.55em}
+```
+
+A smaller rise, from 4 to 5, so $q^* = 20$
+
+::: {style="margin-top: 0.8em"}
+*Direct:* $\; 1 \times 16 = 16$
+:::
+
+*Indirect:* $\; (4 \times 1)/2 = 2$
+
+From 4 to 4.1: direct 1.6, indirect 0.02
+
+The smaller the change in $p$, the smaller the indirect effect relative to the direct effect
+:::
+::: {.column width="58%"}
+![](../../assets/fig/price-mc-5.svg){.nostretch fig-alt="Price against output q. Marginal cost is a black line rising from the origin, equal to q over 4. Red horizontal lines at p equals 4 and p equals 5 meet it at q equals 16 and q equals 20. The thin rectangle between the two prices up to q equals 16 is shaded and labeled direct. The triangle between the price of 5 and marginal cost from q equals 16 to 20 is shaded and labeled indirect; it is far smaller than the rectangle" width=620}
+:::
+::::
+
+## Envelope Theorem
+
+Consider a problem with one choice variable $x$ and a parameter $\alpha$:
+$$\max_{x} \quad f(x; \alpha)$$
+
+*Optimal choice:* $x^*(\alpha)$
+
+*Maximum value function:* $V(\alpha) = f(x^*(\alpha); \alpha)$
+
+*Envelope theorem:* only the direct effect of $\alpha$ on $f$ matters:
+$$V'(\alpha) = \underbrace{f_x}_{0} \cdot \frac{dx^*}{d\alpha} + f_\alpha = f_\alpha(x^*(\alpha); \alpha)$$
+
+So differentiate $f$ holding $x$ fixed, then evaluate at the optimum.
+
+## Envelope Theorem: Two Choice Variables
+
+Consider a problem with two choice variables and a parameter $\alpha$:
+$$\max_{\{x_1, x_2\}} \quad f(x_1, x_2; \alpha)$$
+
+*Optimal choices:* $x_1^*(\alpha)$, $x_2^*(\alpha)$
+
+*Maximum value function:* $V(\alpha) = f(x_1^*(\alpha), x_2^*(\alpha); \alpha)$
+
+*Envelope theorem:* only the direct effect of $\alpha$ on $f$ matters:
+$$V'(\alpha) = \underbrace{f_1}_{0} \cdot \frac{dx_1^*}{d\alpha} + \underbrace{f_2}_{0} \cdot \frac{dx_2^*}{d\alpha} + f_\alpha = f_\alpha(x_1^*(\alpha), x_2^*(\alpha); \alpha)$$
+
+So differentiate $f$ holding $x_1$, $x_2$ fixed, then evaluate at the optimum.
+
+## Envelope Theorem with Constraints
+
+Consider a problem with two choice variables, a parameter $\alpha$, and a constraint:
+$$\max_{\{x_1, x_2\}} \quad f(x_1, x_2; \alpha) \quad \text{s.t.} \quad g(x_1, x_2; \alpha) = c$$
+
+*Lagrange function:* $L = f(x_1, x_2; \alpha) + \lambda[c - g(x_1, x_2; \alpha)]$
+
+*Optimal choices:* $x_1^*(\alpha)$, $x_2^*(\alpha)$, and $\lambda^*(\alpha)$
+
+*Maximum value function:* $V(\alpha) = f(x_1^*(\alpha), x_2^*(\alpha); \alpha)$
+
+*Envelope theorem:* only the direct effect of $\alpha$ on $L$ matters:
+$$V'(\alpha) = \frac{\partial L}{\partial \alpha}\bigg|_{x_1^*, x_2^*, \lambda^*} = f_\alpha - \lambda^* g_\alpha$$
+
+So differentiate $L$ holding $x_1$, $x_2$, $\lambda$ fixed, then evaluate at the optimum.
+
+## Interpretation of the Lagrange Multiplier
+
+Special case: the parameter is the constraint constant $c$.
+$$\max_{\{x_1, x_2\}} \quad f(x_1, x_2) \quad \text{s.t.} \quad g(x_1, x_2) = c$$
+
+With $L = f(x_1, x_2) + \lambda[c - g(x_1, x_2)]$, the envelope theorem gives
+$$V'(c) = \frac{\partial L}{\partial c}\bigg|_{x_1^*, x_2^*, \lambda^*} = \lambda^*$$
+
+Same as Lecture 20: $\lambda^*$ is the value of relaxing the constraint by one unit.
+
+<!-- Commented out for now:
+
+## Should You Get Married?
+
+-   Two agents $a$ and $b$ with incomes $y_a$ and $y_b$, respectively
+
+-   Let $q_a$ and $q_b$ denote consumption of agents $a$ and $b$, respectively
+
+-   $Q$ denotes consumption of a public good
+
+-   If single, agent $s$ maximizes
+    $$U_s(Q, q_s) \quad \text{subject to} \quad Q + q_s = y_s$$
+
+-   Budget constraint when married:
+    $$Q + q_a + q_b = y_a + y_b$$
+
+-->
+
+## Homework Questions
+
+-   Practice Problems 20: 3(c), 4(c), 5(b). Answer them using the envelope theorem.
+
+Textbook reference: 13.5

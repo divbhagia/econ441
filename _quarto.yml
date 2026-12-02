@@ -48,6 +48,8 @@ project:
     - "content/slides/slides18.qmd"
     - "content/slides/slides20.qmd"
     - "content/slides/slides21.qmd"
+    - "content/slides/slides22.qmd"
+    - "!content/slides/slides23.qmd"
     - "content/slides/midterm1-review.qmd"
     - "content/slides/midterm2-review.qmd"
     - "!grades/"

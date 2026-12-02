@@ -19,14 +19,14 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 # Theme: as close to the HTML decks (assets/slides.scss) as ltx-talk allows --
 # site maroon, Lato body in the site's ink gray, Fira Sans Condensed headings,
-# *term* as maroon bold, and the old decks' witemize spacing. 14pt like the
-# old beamer class (latex/teaching_slides.cls). Fira Sans
+# *term* as maroon bold, and the old decks' witemize spacing. 13pt, the same
+# body size as the ECON 201 decks. Fira Sans
 # Condensed is a system font on this machine (fontspec finds it by name); Lato
 # comes from the TeX tree. ltx-talk's template keys are experimental, so if a
 # tlmgr update breaks an \EditInstance line, the visual theme is all that is
 # lost -- tagging does not depend on it.
 PREAMBLE = r"""\DocumentMetadata{pdfstandard=UA-2,pdfversion=2.0,lang=en-US,tagging=on}
-\documentclass[frame-title-arg, font-size = 14pt]{ltx-talk}
+\documentclass[frame-title-arg, font-size = 13pt]{ltx-talk}
 \usepackage{amsmath,graphicx}
 % pandoc sets tables as longtable with booktabs rules
 \usepackage{longtable,booktabs,array}
